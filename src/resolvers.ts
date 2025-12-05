@@ -18,5 +18,19 @@ export const resolvers: Resolvers = {
         review: submittedReview
       }
     }
+  },
+
+  Listing : {
+    __resolveReference : (representation) => {
+      console.log(representation);
+      return representation;
     },
+
+    reviews : ({ id } , _ ,{ dataSources} ) => {
+      return dataSources.reviewsDb.getReviewsByListing(id);
+    },
+    overallRating : ({ id } , _ , { dataSources }) => {
+      return dataSources.reviewsDb.getOverallRatingForListing(id);
+    }
+  }
 };
