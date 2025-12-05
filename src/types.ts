@@ -1,4 +1,5 @@
 import { GraphQLResolveInfo } from 'graphql';
+import { ListingEntityRepresentation } from './models';
 import { DataSourceContext } from './context';
 export type Maybe<T> = T | null;
 export type InputMaybe<T> = Maybe<T>;
@@ -156,7 +157,7 @@ export type DirectiveResolverFn<TResult = {}, TParent = {}, TContext = {}, TArgs
 
 /** Mapping between all available schema types and the resolvers types */
 export type ResolversTypes = {
-  Listing: ResolverTypeWrapper<Listing>;
+  Listing: ResolverTypeWrapper<ListingEntityRepresentation>;
   ID: ResolverTypeWrapper<Scalars['ID']['output']>;
   Float: ResolverTypeWrapper<Scalars['Float']['output']>;
   Mutation: ResolverTypeWrapper<{}>;
@@ -171,7 +172,7 @@ export type ResolversTypes = {
 
 /** Mapping between all available schema types and the resolvers parents */
 export type ResolversParentTypes = {
-  Listing: Listing;
+  Listing: ListingEntityRepresentation;
   ID: Scalars['ID']['output'];
   Float: Scalars['Float']['output'];
   Mutation: {};
